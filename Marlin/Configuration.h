@@ -61,15 +61,21 @@
 // @section info
 
 // Author info of this build printed to the host during boot and M115
-#define STRING_CONFIG_H_AUTHOR "(UM2 + Extrusion Upgrade Kit + MKS Robin E3D + BLTouch)" // Original author or contributor.
+#define STRING_CONFIG_H_AUTHOR "(UM2 + Extrusion Upgrade Kit + MKS Robin E3 + BLTouch)" // Original author or contributor.
 //#define CUSTOM_VERSION_FILE Version.h // Path from the root directory (no quotes)
 
 // @section machine
 
 // Choose the name from boards.h that matches your setup
 #ifndef MOTHERBOARD
-  #define MOTHERBOARD BOARD_MKS_ROBIN_E3D
+  #define MOTHERBOARD BOARD_MKS_ROBIN_E3
 #endif
+
+// UM2: BOARD REPAIR - MCU pins PB8 + PB9 are torn off this MKS Robin E3 V1.0 and were
+// rewired by hand. See um2_robin_e3d/BOARD_REPAIR.md before changing anything here.
+#define Y_DIR_PIN     PA8   // UM2: PB9 gone. Wire from R40 (old fan MOSFET gate net, PA8) to the Y resistor array
+#define Z_ENABLE_PIN  PB12  // UM2: PB8 gone. Z enable is bridged to Y enable (PB12): Y and Z switch on/off together
+#define FAN0_PIN      PA2   // UM2: FAN terminal dead (Q3 removed). Neopixel header -> external MOSFET module
 
 // @section serial
 
@@ -83,7 +89,7 @@
  *
  * :[-3, -2, -1, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
  */
-#define SERIAL_PORT 1  // UM2: USB socket of the Robin E3D (CH340 on UART1)
+#define SERIAL_PORT 1  // UM2: USB socket of the Robin E3 (CH340 on UART1)
 
 /**
  * Serial Port Baud Rate
@@ -144,7 +150,7 @@
 //#define BLUETOOTH
 
 // Name displayed in the LCD "Ready" message and Info menu
-#define CUSTOM_MACHINE_NAME "UM2 E3D"
+#define CUSTOM_MACHINE_NAME "UM2 E3"
 //#define CONFIGURABLE_MACHINE_NAME // Add G-code M550 to set/report the machine name
 
 // Printer's unique ID, used by some programs to differentiate between machines.
@@ -3806,7 +3812,7 @@
  * which is not as annoying as with the hardware PWM. On the other hand, if this frequency
  * is too low, you should also increment SOFT_PWM_SCALE.
  */
-//#define FAN_SOFT_PWM
+#define FAN_SOFT_PWM  // UM2: PA2 hardware PWM = TIM2, which Marlin uses as temperature timer on STM32F1
 
 /**
  * Incrementing this by 1 will double the software PWM frequency, affecting heaters, and

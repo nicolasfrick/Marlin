@@ -79,7 +79,9 @@
 #define X_ENABLE_PIN                        PC13
 
 #define Y_STEP_PIN                          PC2
-#define Y_DIR_PIN                           PB9
+#ifndef Y_DIR_PIN  // UM2: guard added by apply_config.py (board repair)
+  #define Y_DIR_PIN                           PB9
+#endif
 #define Y_ENABLE_PIN                        PB12
 
 #ifndef Z_STEP_PIN
@@ -88,7 +90,9 @@
 #ifndef Z_DIR_PIN
   #define Z_DIR_PIN                         PB6
 #endif
-#define Z_ENABLE_PIN                        PB8
+#ifndef Z_ENABLE_PIN  // UM2: guard added by apply_config.py (board repair)
+  #define Z_ENABLE_PIN                        PB8
+#endif
 
 #define E0_STEP_PIN                         PB4
 #define E0_DIR_PIN                          PB3
@@ -122,7 +126,9 @@
 // Heaters 0,1 / Fans / Bed
 //
 #define HEATER_0_PIN                        PC9
-#define FAN0_PIN                            PA8
+#ifndef FAN0_PIN  // UM2: guard added by apply_config.py (board repair)
+  #define FAN0_PIN                            PA8
+#endif
 #define HEATER_BED_PIN                      PC8
 
 //
